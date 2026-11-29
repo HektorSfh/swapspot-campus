@@ -1,0 +1,86 @@
+<style>
+.ss{--c:#1491a8;--cd:#0e6f82;--ink:#16202c;--mut:#566170;--bg:#f2f8fa;--line:#d9e6ea;--ac:#ffb703;--pk:#ff6b81;max-width:1000px;margin:0 auto;color:var(--ink);line-height:1.6;font-size:1.05rem}
+.ss *{box-sizing:border-box}
+.ss h2{margin:2.4rem 0 .7rem;font-size:1.7rem;line-height:1.25}
+.ss h2::after{content:"";display:block;width:56px;height:5px;border-radius:4px;background:var(--ac);margin-top:.35rem}
+.ss h3{margin:1.4rem 0 .4rem;font-size:1.2rem}
+.ss a{color:var(--cd);text-decoration:underline}
+.ss a:focus-visible,.ss .btn:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.ss .hero{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;background:linear-gradient(120deg,#1491a8,#0e6f82,#1a7fb5,#1491a8);background-size:300% 300%;animation:ssgrad 12s ease infinite;color:#fff;border-radius:20px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:2rem 1.6rem;margin-bottom:1.4rem}
+.ss .hero .txt{flex:1 1 320px}
+.ss .hero .art{flex:0 1 300px;margin:0 auto}
+.ss .hero .art svg{width:100%;height:auto;display:block}
+.ss .hero h2{margin:.2rem 0 .6rem;font-size:2.1rem;color:#fff}
+.ss .hero h2::after{background:var(--ac)}
+.ss .hero p{margin:0 0 1.2rem;max-width:560px}
+.ss .tag{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--ac);color:var(--ink);padding:.2rem .7rem;border-radius:999px;border:2px solid var(--ink)}
+.ss .btn{display:inline-block;padding:.75rem 1.4rem;border-radius:12px;font-weight:800;text-decoration:none;margin:0 .7rem .7rem 0;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.ss .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.ss .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.ss .btn.pri{background:var(--ac);color:var(--ink)}
+.ss .btn.sec{background:#fff;color:var(--ink)}
+.ss .ticker{overflow:hidden;white-space:nowrap;background:var(--ink);color:#fff;border-radius:12px;padding:.55rem 0;margin:0 0 1.4rem;font-weight:600}
+.ss .ticker span{display:inline-block;padding-left:100%;animation:sstick 28s linear infinite}
+.ss .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.ss .card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:1.1rem 1.2rem;transition:transform .2s,box-shadow .2s}
+.ss .card:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
+.ss .card strong{display:block;font-size:1.1rem;margin:.2rem 0}
+.ss .card span{color:var(--mut);font-size:.95rem}
+.ss .ico{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);margin-bottom:.5rem;transition:transform .3s}
+.ss .card:hover .ico{transform:rotate(12deg) scale(1.1)}
+.ss .ico svg{width:38px;height:38px}
+.ss .c1{background:#ffe08a}.ss .c2{background:#b8e6f0}.ss .c3{background:#ffc2cc}.ss .c4{background:#c9f0c8}.ss .c5{background:#e3d4ff}
+.ss .step b{display:inline-flex;width:2.2rem;height:2.2rem;align-items:center;justify-content:center;border-radius:50%;background:var(--pk);color:#fff;border:3px solid var(--ink);margin-bottom:.4rem}
+.ss .note{border:3px solid var(--ink);background:#fff7d6;padding:.9rem 1.1rem;border-radius:14px;margin:1.4rem 0;box-shadow:4px 4px 0 var(--ink)}
+.ss .wrap{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.ss table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+.ss th{background:var(--cd);color:#fff;text-align:left;padding:.65rem .8rem}
+.ss td{padding:.6rem .8rem;border-top:1px solid var(--line);vertical-align:top}
+.ss tbody tr:nth-child(even){background:var(--bg)}
+.ss tbody tr:hover{background:#fff7d6}
+.ss .badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;border:2px solid var(--ink)}
+.ss .ok{background:#d8f3dc;color:#14532d}.ss .part{background:#fff1c2;color:#7a4b00}.ss .open{background:#e5e9ee;color:#3a4552}.ss .no{background:#fde2e2;color:#7f1d1d}
+.ss .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1.2rem 0}
+.ss .stats div{text-align:center;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:16px;padding:.9rem;font-weight:600}
+.ss .stats b{display:block;font-size:2rem;color:var(--cd)}
+.ss .float{animation:ssfloat 3.5s ease-in-out infinite}
+.ss .float2{animation:ssfloat 4.5s ease-in-out infinite .6s}
+.ss .spin{transform-origin:center;transform-box:fill-box;animation:ssspin 8s linear infinite}
+@keyframes ssfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ssspin{to{transform:rotate(360deg)}}
+@keyframes sstick{to{transform:translateX(-100%)}}
+@keyframes ssgrad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.ss *,.ss .hero{animation:none!important;transition:none!important}}
+@media(max-width:600px){.ss .hero h2{font-size:1.7rem}.ss{font-size:1rem}}
+</style>
+<div class="ss">
+<section class="hero"><div class="txt"><span class="tag">🎓 Kleinanzeigen für Studierende</span><h2>Gebrauchtes finden. Eigenes anbieten.</h2><p>SwapSpot Campus bringt Bücher, Technik, Möbel und Fahrräder von Studierenden zu Studierenden, einfach, schnell und direkt am Campus.</p><a class="btn pri" href="https://www.pope-pm.net/stuja/?page_id=12">🔍 Anzeigen ansehen</a><a class="btn sec" href="https://www.pope-pm.net/stuja/?page_id=10">➕ Anzeige erstellen</a></div><div class="art"><svg viewBox="0 0 320 240" role="img" aria-label="Illustration: Fahrrad, Buch und Laptop als Kleinanzeigen">
+<circle cx="260" cy="48" r="26" fill="#ffb703" stroke="#16202c" stroke-width="4" class="spin"/>
+<path d="M0 210c60-40 120-40 180-10s100 20 140-10v50H0Z" fill="#0b5566" opacity=".55"/>
+<g class="float"><rect x="30" y="50" width="130" height="110" rx="14" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(55 62) scale(1.3)" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="40" r="10"/><circle cx="46" cy="40" r="10"/><path d="M14 40 26 22h14l6 18M26 22l6 18H14M34 16h10"/></g>
+<rect x="40" y="132" width="76" height="20" rx="10" fill="#ff6b81" stroke="#16202c" stroke-width="3"/><text x="78" y="147" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">€ 120</text></g>
+<g class="float2"><rect x="178" y="100" width="100" height="84" rx="12" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(198 108) scale(1.0)" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="38" height="46" rx="4" fill="#b8e6f0"/><path d="M24 8v46M30 20h14M30 28h14"/></g></g>
+<g class="float" style="animation-delay:1.2s"><rect x="110" y="168" width="84" height="56" rx="10" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(122 170) scale(.7)" fill="none" stroke="#16202c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="44" height="30" rx="3" fill="#ffc2cc"/><path d="M22 52h16M30 40v12"/></g></g>
+</svg></div></section>
+<div class="ticker" aria-hidden="true"><span>🚲 City Bike · € 120 &nbsp;•&nbsp; 📚 Analysis 1 · € 15 &nbsp;•&nbsp; 💻 Monitor 24 Zoll · € 60 &nbsp;•&nbsp; 🛋️ Schreibtischlampe · € 8 &nbsp;•&nbsp; 📦 Mikrowelle · € 25 &nbsp;•&nbsp; 🔌 USB-C Dock · € 35</span></div>
+<h2>Kategorien</h2>
+<div class="grid">
+<div class="card"><div class="ico c1"><svg viewBox="0 0 60 60" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="40" r="10"/><circle cx="46" cy="40" r="10"/><path d="M14 40 26 22h14l6 18M26 22l6 18H14M34 16h10"/></svg></div><strong>Fahrrad</strong><span>City Bikes, Mountainbikes, Zubehör</span></div>
+<div class="card"><div class="ico c2"><svg viewBox="0 0 60 60" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="8" width="38" height="46" rx="4"/><path d="M24 8v46M30 20h14M30 28h14"/></svg></div><strong>Bücher</strong><span>Lehrbücher, Skripten, Literatur</span></div>
+<div class="card"><div class="ico c3"><svg viewBox="0 0 60 60" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="44" height="30" rx="3"/><path d="M22 52h16M30 40v12"/></svg></div><strong>Technik</strong><span>Monitore, Laptops, Zubehör</span></div>
+<div class="card"><div class="ico c4"><svg viewBox="0 0 60 60" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28 24 8h12l8 20ZM30 28v22M20 52h20"/></svg></div><strong>Möbel</strong><span>Schreibtische, Lampen, Regale</span></div>
+<div class="card"><div class="ico c5"><svg viewBox="0 0 60 60" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22 30 12l20 10v22L30 54 10 44ZM10 22l20 10 20-10M30 32v22"/></svg></div><strong>Sonstiges</strong><span>Alles andere für den Alltag</span></div>
+</div>
+<h2>So funktioniert es</h2>
+<div class="grid">
+<div class="card step"><b>1</b><strong>✏️ Erstellen</strong><span>Anzeige mit Titel, Beschreibung, Kategorie und Foto anlegen.</span></div>
+<div class="card step"><b>2</b><strong>🔍 Suchen</strong><span>Nach Kategorie oder Stichwort passende Angebote finden.</span></div>
+<div class="card step"><b>3</b><strong>👀 Detail ansehen</strong><span>Preis, Zustand, Abholort und Bilder prüfen.</span></div>
+<div class="card step"><b>4</b><strong>💬 Kontakt</strong><span>Dem Anbieter direkt über das Kontaktformular schreiben.</span></div>
+</div>
+<div class="note">🛡️ <strong>Moderation:</strong> Neue Anzeigen werden kurz geprüft, bevor sie veröffentlicht werden. Anzeigen laufen nach 30 Tagen automatisch ab.</div>
+<div style="text-align:center;margin:2rem 0"><a class="btn pri" href="https://www.pope-pm.net/stuja/?page_id=10">🚀 Jetzt erste Anzeige erstellen</a></div>
+</div>
