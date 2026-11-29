@@ -12,3 +12,12 @@ Kleinanzeigenportal für Studierende (Bücher, Technik, Möbel, Fahrräder).
 3. `site/index.html` öffnen, Rechtsklick → **Open with Live Server**.
 
 Alternativ im Terminal: `cd site && python3 -m http.server 8000` → http://localhost:8000
+
+## WordPress-Variante
+`wordpress-plugin/swapspot-setup` als ZIP packen (`zip -r swapspot-setup.zip swapspot-setup`),
+in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen, aktivieren und unter *SwapSpot Setup* ausführen.
+
+## Manuelle Schritte vor der Abgabe
+- Platzhalter `[Adresse]`, `[E-Mail]` in Impressum, Datenschutz, Kontakt ersetzen
+- Tests durchführen, Status in `site/abgabe.html` bzw. auf der WordPress-Seite „Abgabe“ eintragen
+- Screenshots als Testevidenz sammeln
