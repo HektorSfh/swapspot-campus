@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abgabe – SwapSpot Campus</title>
+<meta name="description" content="SwapSpot Campus: Kleinanzeigen für Studierende – Bücher, Technik, Möbel und Fahrräder.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="46" height="46"><span>SwapSpot Campus</span></a>
+  <nav aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="anzeigen.html">Anzeigen</a><a href="anzeige-erstellen.html">Anzeige erstellen</a><a href="kontakt.html">Kontakt</a><a href="abgabe.html" aria-current="page">Abgabe</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+</header>
+<main id="main">
+<div class="ss">
+<section class="hero"><div class="txt"><span class="tag">📋 Abgabe · SwapSpot Campus</span><h2>Umsetzung und Qualität im Überblick</h2><p>Statusmatrix, Testprotokoll und eigene Tests des Kleinanzeigenportals, mit Kern-Plugin AWP Classifieds.</p><a class="btn pri" href="#matrix">📊 Statusmatrix</a><a class="btn sec" href="#tests">🧪 Eigene Tests</a></div><div class="art"><svg viewBox="0 0 320 240" role="img" aria-label="Illustration: Fahrrad, Buch und Laptop als Kleinanzeigen">
+<circle cx="260" cy="48" r="26" fill="#ffb703" stroke="#16202c" stroke-width="4" class="spin"/>
+<path d="M0 210c60-40 120-40 180-10s100 20 140-10v50H0Z" fill="#0b5566" opacity=".55"/>
+<g class="float"><rect x="30" y="50" width="130" height="110" rx="14" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(55 62) scale(1.3)" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="40" r="10"/><circle cx="46" cy="40" r="10"/><path d="M14 40 26 22h14l6 18M26 22l6 18H14M34 16h10"/></g>
+<rect x="40" y="132" width="76" height="20" rx="10" fill="#ff6b81" stroke="#16202c" stroke-width="3"/><text x="78" y="147" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">€ 120</text></g>
+<g class="float2"><rect x="178" y="100" width="100" height="84" rx="12" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(198 108) scale(1.0)" fill="none" stroke="#16202c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="38" height="46" rx="4" fill="#b8e6f0"/><path d="M24 8v46M30 20h14M30 28h14"/></g></g>
+<g class="float" style="animation-delay:1.2s"><rect x="110" y="168" width="84" height="56" rx="10" fill="#fff" stroke="#16202c" stroke-width="4"/>
+<g transform="translate(122 170) scale(.7)" fill="none" stroke="#16202c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="44" height="30" rx="3" fill="#ffc2cc"/><path d="M22 52h16M30 40v12"/></g></g>
+</svg></div></section>
+<div class="stats"><div><b>4</b>USE-Requirements</div><div><b>10</b>GEN-Requirements</div><div><b>5</b>eigene Tests</div><div><b>5</b>Testprotokolle</div></div>
+<div class="note"><strong>Abnahmeprinzip:</strong> Nicht „Plugin installiert“, sondern „Prozess funktioniert, ist getestet, dokumentiert und live nutzbar“.<br><small>Status-Badges ändern: <code>open</code> → <code>ok</code> (umgesetzt), <code>part</code> (teilweise) oder <code>no</code> (nicht umgesetzt) und Text anpassen.</small></div>
+<h2 id="matrix">Statusmatrix</h2>
+<div class="wrap" role="region" aria-label="Statusmatrix" tabindex="0"><table><thead><tr><th>ID</th><th>Requirement</th><th>Status</th><th>Ort / URL</th><th>Realisierung</th></tr></thead><tbody>
+<tr><td><strong>USE-01</strong></td><td>Anzeigen erstellen</td><td><span class="badge open">offen</span></td><td><a href="anzeige-erstellen.html">Place Ad</a></td><td>AWPCP-Formular mit Titel, Beschreibung, Kategorie, Bild.</td></tr>
+<tr><td><strong>USE-02</strong></td><td>Anzeigen finden</td><td><span class="badge open">offen</span></td><td><a href="anzeigen.html">Browse Ads / Search Ads</a></td><td>Übersicht, Suche und Kategorie-Filter.</td></tr>
+<tr><td><strong>USE-03</strong></td><td>Detail & Kontakt</td><td><span class="badge open">offen</span></td><td><a href="anzeigen.html">Show Ad / Reply to Ad</a></td><td>Detailansicht mit Kontaktformular zum Anbieter.</td></tr>
+<tr><td><strong>USE-04</strong></td><td>Moderation & Zustände</td><td><span class="badge open">offen</span></td><td>WP-Admin → Classifieds</td><td>Freigabe neuer Anzeigen, Ablauf nach 30 Tagen, Entfernen.</td></tr>
+<tr><td><strong>GEN-01</strong></td><td>Responsive Layout</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Responsives Layout, geprüft bei 375 px, Tablet, Desktop.</td></tr>
+<tr><td><strong>GEN-02</strong></td><td>Navigation & Orientierung</td><td><span class="badge open">offen</span></td><td>Hauptmenü</td><td>Menü mit allen Kernseiten, CTAs auf der Startseite.</td></tr>
+<tr><td><strong>GEN-03</strong></td><td>Tastatur & Fokus</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Kernprozess nur mit Tastatur getestet, Fokus sichtbar.</td></tr>
+<tr><td><strong>GEN-04</strong></td><td>Screenreader & Semantik</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Überschriftenstruktur, Labels, Alt-Texte geprüft.</td></tr>
+<tr><td><strong>GEN-05</strong></td><td>Formulare & Validierung</td><td><span class="badge open">offen</span></td><td>Place Ad, Reply to Ad</td><td>Pflichtfelder und Fehlermeldungen getestet.</td></tr>
+<tr><td><strong>GEN-06</strong></td><td>Impressum & Datenschutz</td><td><span class="badge open">offen</span></td><td><a href="impressum.html">Impressum, Datenschutz</a></td><td>Seiten befüllt und im Menü verlinkt.</td></tr>
+<tr><td><strong>GEN-07</strong></td><td>Privacy & Consent</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Nur notwendige Cookies, kein Tracking.</td></tr>
+<tr><td><strong>GEN-08</strong></td><td>Technische Qualität & Sicherheit</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>HTTPS, keine Debug-Ausgaben, minimaler Plugin-Bestand.</td></tr>
+<tr><td><strong>GEN-09</strong></td><td>Browser, Touch & Performance</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Zwei Browser plus Smartphone-Ansicht getestet.</td></tr>
+<tr><td><strong>GEN-10</strong></td><td>Inhalte, Fehler & Recovery</td><td><span class="badge open">offen</span></td><td>gesamte Website</td><td>Keine Platzhalter, 404 und leere Suche geprüft, Doppelklick getestet.</td></tr>
+</tbody></table></div>
+<h2>Testprotokoll</h2>
+<div class="wrap" role="region" aria-label="Testprotokoll" tabindex="0"><table><thead><tr><th>Test-ID</th><th>Req-ID</th><th>Schritte</th><th>Erwartet</th><th>Tatsächlich</th><th>Status</th><th>Evidenz</th></tr></thead><tbody>
+<tr><td>T-01</td><td>USE-01</td><td>Anzeige mit Titel, Kategorie, Beschreibung, Bild anlegen</td><td>Anzeige erscheint im vorgesehenen Zustand</td><td></td><td><span class="badge open">offen</span></td><td></td></tr>
+<tr><td>T-02</td><td>USE-02</td><td>Nach Kategorie und Suchwort filtern</td><td>Passende Treffer</td><td></td><td><span class="badge open">offen</span></td><td></td></tr>
+<tr><td>T-03</td><td>USE-03</td><td>Detail öffnen, Kontaktformular senden</td><td>Bestätigung, Nachricht zugestellt</td><td></td><td><span class="badge open">offen</span></td><td></td></tr>
+<tr><td>T-04</td><td>USE-04</td><td>Anzeige im Admin freigeben, danach entfernen</td><td>Sichtbarkeit ändert sich entsprechend</td><td></td><td><span class="badge open">offen</span></td><td></td></tr>
+<tr><td>T-05</td><td>GEN-05</td><td>Pflichtfeld leer lassen, absenden</td><td>Verständliche Fehlermeldung am Feld</td><td></td><td><span class="badge open">offen</span></td><td></td></tr>
+</tbody></table></div>
+<p><small>Evidenz je Test: Screenshot + URL + Browser/Viewport + Zeitpunkt.</small></p>
+<h2 id="tests">Fünf eigene risikobasierte Tests</h2>
+<div class="grid">
+<div class="card"><strong>1 · Grenzfall</strong><span><b>Wie:</b> Titel mit 5.000 Zeichen, 15-MB-Bild einreichen.<br><b>Warum:</b> Formular- und Upload-Hotspot.<br><b>Erwartet:</b> Verständliche Fehlermeldung, kein Absturz.</span></div>
+<div class="card"><strong>2 · Berechtigung</strong><span><b>Wie:</b> Als Nutzer B die Bearbeiten-URL von Nutzer A öffnen.<br><b>Warum:</b> Datenintegrität und Datenschutz.<br><b>Erwartet:</b> Zugriff verweigert.</span></div>
+<div class="card"><strong>3 · Accessibility</strong><span><b>Wie:</b> Kernprozess nur mit Tab, Shift+Tab, Enter, Escape.<br><b>Warum:</b> Bedienbarkeit ohne Maus (GEN-03).<br><b>Erwartet:</b> Fokus sichtbar, keine Tastaturfalle.</span></div>
+<div class="card"><strong>4 · Recovery</strong><span><b>Wie:</b> Absenden doppelt klicken, Seite neu laden.<br><b>Warum:</b> Duplikate vermeiden.<br><b>Erwartet:</b> Genau eine Anzeige.</span></div>
+<div class="card"><strong>5 · Moderation</strong><span><b>Wie:</b> Anzeige entfernen, alte URL öffnen, Suche prüfen.<br><b>Warum:</b> Entfernte Inhalte dürfen nicht erreichbar bleiben (USE-04).<br><b>Erwartet:</b> Sinnvolle 404, nicht in der Suche.</span></div>
+</div>
+<h2>Änderungshistorie</h2>
+<div class="note">Alle Änderungen an Seiten, Menüs, Plugins und Einstellungen werden mit dem Plugin <strong>Simple History</strong> protokolliert (WP-Admin → Dashboard → Simple History).</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <img src="assets/logo.svg" alt="SwapSpot Campus Logo" width="64" height="64">
+  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 SwapSpot Campus</p>
+</footer>
+</body>
+</html>
