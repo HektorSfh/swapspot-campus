@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anzeige erstellen – SwapSpot Campus</title>
+<meta name="description" content="SwapSpot Campus: Kleinanzeigen für Studierende – Bücher, Technik, Möbel und Fahrräder.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="46" height="46"><span>SwapSpot Campus</span></a>
+  <nav aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="anzeigen.html">Anzeigen</a><a href="anzeige-erstellen.html" aria-current="page">Anzeige erstellen</a><a href="kontakt.html">Kontakt</a><a href="abgabe.html">Abgabe</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+</header>
+<main id="main">
+<div class="ss">
+<h2>➕ Anzeige erstellen</h2>
+<p>Neue Anzeigen werden kurz geprüft, bevor sie veröffentlicht werden.</p>
+<form id="ad-form" novalidate>
+  <label>Titel *<input id="title" name="title" maxlength="80" required><span class="err" id="e-title"></span></label>
+  <label>Kategorie *<select id="category" name="category" required><option value="">Bitte wählen</option><option>Fahrrad</option><option>Bücher</option><option>Technik</option><option>Möbel</option><option>Sonstiges</option></select><span class="err" id="e-category"></span></label>
+  <label>Preis in € *<input id="price" name="price" type="number" min="0" max="100000" step="1" required><span class="err" id="e-price"></span></label>
+  <label>Beschreibung *<textarea id="desc" name="desc" rows="4" maxlength="1000" required></textarea><span class="err" id="e-desc"></span></label>
+  <label>Foto * (JPG/PNG, max. 5 MB)<input id="photo" name="photo" type="file" accept="image/jpeg,image/png" required><span class="err" id="e-photo"></span></label>
+  <button class="btn pri" id="submit" type="submit">🚀 Anzeige einreichen</button>
+</form>
+<div class="note" id="ok" role="status" hidden>✅ <strong>Danke!</strong> Deine Anzeige wurde eingereicht und wartet auf Freigabe.</div>
+</div>
+</main>
+<footer class="site-footer">
+  <img src="assets/logo.svg" alt="SwapSpot Campus Logo" width="64" height="64">
+  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 SwapSpot Campus</p>
+</footer>
+<script src="js/formular.js"></script>
+</body>
+</html>
