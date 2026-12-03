@@ -55,6 +55,7 @@ function swapspot_upsert_page( $title, $slug, $content ) {
 
 function swapspot_run_setup() {
     $log = array();
+    $log[] = 'Aktives Theme: ' . wp_get_theme()->get( 'Name' ) . ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ? ' (Block-Theme)' : ' (klassisches Theme)' ) . '.';
     $dir = plugin_dir_path( __FILE__ ) . 'pages/';
 
     // Kategorien
@@ -165,6 +166,29 @@ function swapspot_run_setup() {
     if ( $nav_post ) $args['ID'] = $nav_post[0]->ID;
     $r = $nav_post ? wp_update_post( $args, true ) : wp_insert_post( $args, true );
     if ( ! is_wp_error( $r ) ) $log[] = 'Block-Navigation „SwapSpot Navigation“ erstellt (Design → Editor → Navigation).';
+
+    // Header (Block-Theme): eigener Header mit Logo, Titel und farbig umrandeter Navigation
+    if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+        $theme_h = get_stylesheet();
+        $nid = ! empty( $nav_post ) ? (int) $nav_post[0]->ID : ( ! empty( $r ) && ! is_wp_error( $r ) ? (int) $r : 0 );
+        $lg = @file_get_contents( plugin_dir_path( __FILE__ ) . 'logo.svg' );
+        $lg = $lg ? str_replace( '<svg ', '<svg width="48" height="48" ', $lg ) : '';
+        $navblock = $nid ? '<!-- wp:navigation {"ref":' . $nid . ',"overlayMenu":"mobile"} /-->' : '<!-- wp:page-list /-->';
+        $head = '<!-- wp:group {"className":"ss-header","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} --><div class="wp-block-group ss-header"><!-- wp:html --><a class="ss-brand" href="' . esc_url( home_url( '/' ) ) . '">' . $lg . '<span>' . esc_html( get_option( 'blogname' ) ) . '</span></a><!-- /wp:html -->' . $navblock . '</div><!-- /wp:group -->';
+        $oldh = get_posts( array( 'post_type' => 'wp_template_part', 'name' => 'header', 'post_status' => array( 'publish', 'auto-draft', 'draft' ), 'numberposts' => 1,
+            'tax_query' => array( array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => $theme_h ) ) ) );
+        $ha = array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => $head );
+        if ( $oldh ) { $ha['ID'] = $oldh[0]->ID; $hid = wp_update_post( $ha, true ); } else { $hid = wp_insert_post( $ha, true ); }
+        if ( ! is_wp_error( $hid ) ) {
+            wp_set_object_terms( $hid, $theme_h, 'wp_theme' );
+            wp_set_object_terms( $hid, 'header', 'wp_template_part_area' );
+            $log[] = 'Header mit Logo, Titel „' . get_option( 'blogname' ) . '“ und umrandeter Navigation ersetzt.';
+        } else {
+            $log[] = 'HINWEIS: Header konnte nicht ersetzt werden (' . $hid->get_error_message() . ').';
+        }
+    } else {
+        $log[] = 'HINWEIS: Klassisches Theme – Logo, Rahmen und Titel werden per CSS gesetzt; Footer-Links bitte unter Design → Menüs bzw. Widgets entfernen.';
+    }
 
     swapspot_apply_status();
     return $log;
@@ -317,3 +341,15 @@ function swapspot_status_page() {
     }
     echo '</tbody></table><p><button class="button button-primary button-large" name="swapspot_save" value="1">Speichern und Abgabe-Seite aktualisieren</button></p></form></div>';
 }
+
+
+// Eigener Header (Block-Theme)
+add_action( 'wp_head', function () {
+    echo '<style>
+    .ss-header{border:3px solid #1491a8;border-radius:16px;box-shadow:5px 5px 0 #ffb703;padding:.7rem 1rem;margin:1rem auto!important;max-width:1100px;gap:1rem;background:#fff;align-items:center}
+    .ss-brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.4rem;color:#0e6f82;text-decoration:none}
+    .ss-brand:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+    .ss-header .wp-block-navigation{box-shadow:none}
+    footer .wp-block-page-list,footer .widget_nav_menu,footer .menu{display:none!important}
+    </style>';
+}, 30 );
