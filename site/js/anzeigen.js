@@ -45,7 +45,7 @@ function openDetail(a) {
   $("dp").textContent = "€ " + a.price;
   $("dc").textContent = a.cat;
   $("dd").textContent = a.desc;
-  $("dmail").href = "mailto:kontakt@example.at?subject=" + encodeURIComponent("Anfrage: " + a.title);
+  $("dmail").href = "mailto:fhb232614@hwg.at?subject=" + encodeURIComponent("Anfrage: " + a.title);
   dlg.showModal();
 }
 
