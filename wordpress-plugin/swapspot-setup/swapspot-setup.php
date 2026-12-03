@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SwapSpot Setup
  * Description: Legt die gestalteten Seiten (Start, Kontakt, Abgabe, Impressum, Datenschutz), Navigation und Kategorien für SwapSpot Campus an. Einmalig ausführen, mehrfach möglich.
- * Version: 2.0
+ * Version: 2.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -10,9 +10,32 @@ add_action( 'admin_menu', function () {
     add_menu_page( 'SwapSpot Setup', 'SwapSpot Setup', 'manage_options', 'swapspot-setup', 'swapspot_admin_page', 'dashicons-megaphone', 3 );
 } );
 
+
+function swapspot_cleanup_categories() {
+    $names = array( 'Fahrrad', 'Bücher', 'Technik', 'Möbel', 'Sonstiges' );
+    $removed = array();
+    foreach ( array( 'awpcp_listing_category', 'awpcp_category' ) as $tax ) {
+        if ( ! taxonomy_exists( $tax ) ) continue;
+        $terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false ) );
+        if ( is_wp_error( $terms ) ) continue;
+        foreach ( $terms as $t ) {
+            if ( in_array( $t->name, $names, true ) && 0 === (int) $t->count ) {
+                $res = wp_delete_term( $t->term_id, $tax );
+                if ( true === $res ) $removed[] = $t->name . ' (ID ' . $t->term_id . ')';
+            }
+        }
+    }
+    return $removed;
+}
+
 function swapspot_admin_page() {
     if ( ! current_user_can( 'manage_options' ) ) return;
     echo '<div class="wrap"><h1>SwapSpot Campus – Setup</h1>';
+
+    if ( isset( $_POST['swapspot_cleanup'] ) && check_admin_referer( 'swapspot_cleanup_action' ) ) {
+        $rem = swapspot_cleanup_categories();
+        echo '<div class="notice notice-success"><p>' . ( $rem ? 'Entfernt: ' . esc_html( implode( ', ', $rem ) ) . '. Jetzt die Kategorien unter Classifieds → Categories neu anlegen.' : 'Keine Reste gefunden.' ) . '</p></div>';
+    }
 
     if ( isset( $_POST['swapspot_run'] ) && check_admin_referer( 'swapspot_run_action' ) ) {
         try {
@@ -28,6 +51,9 @@ function swapspot_admin_page() {
     echo '<p>Voraussetzung: <strong>AWP Classifieds</strong> und <strong>Simple History</strong> sind aktiv. Bestehende Seiten (Start, Kontakt, Abgabe, Impressum, Datenschutz) werden <strong>überschrieben</strong>; eigene Änderungen daran gehen verloren.</p>';
     echo '<form method="post">'; wp_nonce_field( 'swapspot_run_action' );
     echo '<p><button class="button button-primary button-hero" name="swapspot_run" value="1">Setup jetzt ausführen</button></p></form>';
+
+    echo '<h2>Kategorien reparieren</h2><p>Falls AWPCP meldet „A term with the name provided already exists“: entfernt Fahrrad, Bücher, Technik, Möbel und Sonstiges (nur wenn keine Anzeigen darin sind), die ein früheres Setup direkt angelegt hat. Danach die Kategorien über <em>Classifieds → Categories</em> neu anlegen.</p><form method="post">'; wp_nonce_field( 'swapspot_cleanup_action' );
+    echo '<p><button class="button" name="swapspot_cleanup" value="1">Kategorien-Reste entfernen</button></p></form>';
 
     echo '<h2>Testanzeigen (über das Frontend-Formular anlegen, zugleich Test USE-01)</h2><ol>
     <li><strong>City Bike · € 120</strong> – Fahrrad – Guter Zustand, 28 Zoll, 7 Gänge, Abholung Campus.</li>
@@ -58,15 +84,7 @@ function swapspot_run_setup() {
     $log[] = 'Aktives Theme: ' . wp_get_theme()->get( 'Name' ) . ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ? ' (Block-Theme)' : ' (klassisches Theme)' ) . '.';
     $dir = plugin_dir_path( __FILE__ ) . 'pages/';
 
-    // Kategorien
-    $tax = false;
-    foreach ( array( 'awpcp_listing_category', 'awpcp_category' ) as $t ) if ( taxonomy_exists( $t ) ) { $tax = $t; break; }
-    if ( $tax ) {
-        foreach ( array( 'Fahrrad', 'Bücher', 'Technik', 'Möbel', 'Sonstiges' ) as $c ) if ( ! term_exists( $c, $tax ) ) wp_insert_term( $c, $tax );
-        $log[] = 'Kategorien angelegt (' . $tax . ').';
-    } else {
-        $log[] = 'HINWEIS: Kategorien bitte manuell anlegen (Classifieds → Manage Categories): Fahrrad, Bücher, Technik, Möbel, Sonstiges.';
-    }
+    $log[] = 'Kategorien werden NICHT automatisch angelegt: bitte unter Classifieds → Categories über das AWPCP-Formular erstellen (Fahrrad, Bücher, Technik, Möbel, Sonstiges).';
 
     // Seiten (erst leer anlegen, um IDs zu bekommen)
     $defs = array( 'start' => 'Start', 'kontakt' => 'Kontakt', 'abgabe' => 'Abgabe', 'impressum' => 'Impressum', 'datenschutz' => 'Datenschutz' );
