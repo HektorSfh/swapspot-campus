@@ -21,3 +21,8 @@ in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen, ak
 - Platzhalter `[Adresse]`, `[E-Mail]` in Impressum, Datenschutz, Kontakt ersetzen
 - Tests durchführen, Status in `site/abgabe.html` bzw. auf der WordPress-Seite „Abgabe“ eintragen
 - Screenshots als Testevidenz sammeln
+
+## Testdaten und Testprotokoll
+- `testdaten/testanzeigen.md` und `testdaten/bilder/` – 6 Testanzeigen
+- `testdaten/testprotokoll-anleitung.md` – Tests Schritt für Schritt
+- WordPress: **SwapSpot Setup → Test-Status** trägt Status, Ergebnisse und Screenshot-Links in die Abgabe-Seite ein

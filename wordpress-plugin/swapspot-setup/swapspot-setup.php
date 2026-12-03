@@ -166,6 +166,7 @@ function swapspot_run_setup() {
     $r = $nav_post ? wp_update_post( $args, true ) : wp_insert_post( $args, true );
     if ( ! is_wp_error( $r ) ) $log[] = 'Block-Navigation „SwapSpot Navigation“ erstellt (Design → Editor → Navigation).';
 
+    swapspot_apply_status();
     return $log;
 }
 
@@ -206,3 +207,113 @@ add_action( 'wp_head', function () {
     .wp-block-site-title,.site-title{display:flex;align-items:center}
     </style>';
 }, 20 );
+
+
+// ===== Test-Status: Status-Badges, Ergebnisse und Evidenz auf der Abgabe-Seite pflegen =====
+add_action( 'admin_menu', function () {
+    add_submenu_page( 'swapspot-setup', 'Test-Status', 'Test-Status', 'manage_options', 'swapspot-status', 'swapspot_status_page' );
+} );
+
+function swapspot_status_labels() {
+    return array( 'open' => 'offen', 'part' => 'teilweise', 'ok' => 'umgesetzt', 'no' => 'nicht umgesetzt' );
+}
+function swapspot_req_list() {
+    return array(
+        'USE-01' => 'Anzeigen erstellen', 'USE-02' => 'Anzeigen finden', 'USE-03' => 'Detail & Kontakt', 'USE-04' => 'Moderation & Zustände',
+        'GEN-01' => 'Responsive Layout', 'GEN-02' => 'Navigation & Orientierung', 'GEN-03' => 'Tastatur & Fokus', 'GEN-04' => 'Screenreader & Semantik',
+        'GEN-05' => 'Formulare & Validierung', 'GEN-06' => 'Impressum & Datenschutz', 'GEN-07' => 'Privacy & Consent',
+        'GEN-08' => 'Technische Qualität & Sicherheit', 'GEN-09' => 'Browser, Touch & Performance', 'GEN-10' => 'Inhalte, Fehler & Recovery',
+    );
+}
+function swapspot_test_list() {
+    return array( 'T-01' => 'Anzeige anlegen (USE-01)', 'T-02' => 'Suche und Leerzustand (USE-02)', 'T-03' => 'Detail und Kontakt (USE-03)', 'T-04' => 'Moderation (USE-04)', 'T-05' => 'Pflichtfeld-Validierung (GEN-05)' );
+}
+
+function swapspot_apply_status() {
+    $st = get_option( 'swapspot_status', array() );
+    if ( ! $st ) return false;
+    $page = get_page_by_path( 'abgabe' );
+    if ( ! $page ) return false;
+    $labels = swapspot_status_labels();
+    $c = $page->post_content;
+
+    foreach ( array_keys( swapspot_req_list() ) as $id ) {
+        $s = isset( $st['req'][ $id ] ) ? $st['req'][ $id ] : 'open';
+        if ( ! isset( $labels[ $s ] ) ) $s = 'open';
+        $c = preg_replace_callback(
+            '~(<strong>' . preg_quote( $id, '~' ) . '</strong></td><td>[^<]*</td><td>)<span class="badge [a-z]+">[^<]*</span>~u',
+            function ( $m ) use ( $s, $labels ) { return $m[1] . '<span class="badge ' . $s . '">' . $labels[ $s ] . '</span>'; },
+            $c
+        );
+    }
+    foreach ( array_keys( swapspot_test_list() ) as $tid ) {
+        $t = isset( $st['test'][ $tid ] ) ? $st['test'][ $tid ] : array();
+        $s = isset( $t['status'] ) && isset( $labels[ $t['status'] ] ) ? $t['status'] : 'open';
+        $actual = isset( $t['actual'] ) ? $t['actual'] : '';
+        $ev = isset( $t['evidence'] ) ? $t['evidence'] : '';
+        $c = preg_replace_callback(
+            '~(<td>' . preg_quote( $tid, '~' ) . '</td>(?:<td>[^<]*</td>){3})<td>[^<]*</td><td><span class="badge [a-z]+">[^<]*</span></td><td>(?:[^<]|<a [^>]*>[^<]*</a>)*</td>~u',
+            function ( $m ) use ( $s, $labels, $actual, $ev ) {
+                $evh = '';
+                if ( '' !== $ev ) $evh = preg_match( '~^https?://~i', $ev ) ? '<a href="' . esc_url( $ev ) . '">Screenshot</a>' : esc_html( $ev );
+                return $m[1] . '<td>' . esc_html( $actual ) . '</td><td><span class="badge ' . $s . '">' . $labels[ $s ] . '</span></td><td>' . $evh . '</td>';
+            },
+            $c
+        );
+    }
+    wp_update_post( array( 'ID' => $page->ID, 'post_content' => wp_slash( $c ) ) );
+    return true;
+}
+
+function swapspot_status_page() {
+    if ( ! current_user_can( 'manage_options' ) ) return;
+    $labels = swapspot_status_labels();
+    $st = get_option( 'swapspot_status', array( 'req' => array(), 'test' => array() ) );
+
+    if ( isset( $_POST['swapspot_save'] ) && check_admin_referer( 'swapspot_status_action' ) ) {
+        $new = array( 'req' => array(), 'test' => array() );
+        foreach ( array_keys( swapspot_req_list() ) as $id ) {
+            $v = isset( $_POST['req'][ $id ] ) ? sanitize_key( wp_unslash( $_POST['req'][ $id ] ) ) : 'open';
+            $new['req'][ $id ] = isset( $labels[ $v ] ) ? $v : 'open';
+        }
+        foreach ( array_keys( swapspot_test_list() ) as $tid ) {
+            $v = isset( $_POST['tstatus'][ $tid ] ) ? sanitize_key( wp_unslash( $_POST['tstatus'][ $tid ] ) ) : 'open';
+            $new['test'][ $tid ] = array(
+                'status'   => isset( $labels[ $v ] ) ? $v : 'open',
+                'actual'   => isset( $_POST['actual'][ $tid ] ) ? sanitize_text_field( wp_unslash( $_POST['actual'][ $tid ] ) ) : '',
+                'evidence' => isset( $_POST['evidence'][ $tid ] ) ? sanitize_text_field( wp_unslash( $_POST['evidence'][ $tid ] ) ) : '',
+            );
+        }
+        update_option( 'swapspot_status', $new );
+        $st = $new;
+        $ok = swapspot_apply_status();
+        echo $ok ? '<div class="notice notice-success"><p>Gespeichert. Die Seite „Abgabe“ wurde aktualisiert.</p></div>'
+                 : '<div class="notice notice-error"><p>Gespeichert, aber die Seite „Abgabe“ wurde nicht gefunden. Bitte zuerst das Setup ausführen.</p></div>';
+    }
+
+    $sel = function ( $name, $current ) use ( $labels ) {
+        $h = '<select name="' . esc_attr( $name ) . '">';
+        foreach ( $labels as $k => $l ) $h .= '<option value="' . esc_attr( $k ) . '"' . selected( $current, $k, false ) . '>' . esc_html( $l ) . '</option>';
+        return $h . '</select>';
+    };
+
+    echo '<div class="wrap"><h1>Test-Status</h1><p>Trage hier <strong>nur echte Testergebnisse</strong> ein. Screenshots lädst du unter <em>Medien → Datei hinzufügen</em> hoch und kopierst die Datei-URL in das Feld „Evidenz“.</p><form method="post">';
+    wp_nonce_field( 'swapspot_status_action' );
+
+    echo '<h2>Requirements</h2><table class="widefat striped" style="max-width:700px"><thead><tr><th>ID</th><th>Requirement</th><th>Status</th></tr></thead><tbody>';
+    foreach ( swapspot_req_list() as $id => $name ) {
+        $cur = isset( $st['req'][ $id ] ) ? $st['req'][ $id ] : 'open';
+        echo '<tr><td><strong>' . esc_html( $id ) . '</strong></td><td>' . esc_html( $name ) . '</td><td>' . $sel( 'req[' . $id . ']', $cur ) . '</td></tr>';
+    }
+    echo '</tbody></table>';
+
+    echo '<h2>Testprotokoll</h2><table class="widefat striped"><thead><tr><th>Test</th><th>Status</th><th>Tatsächlich (Ergebnis)</th><th>Evidenz (URL zum Screenshot)</th></tr></thead><tbody>';
+    foreach ( swapspot_test_list() as $tid => $name ) {
+        $t = isset( $st['test'][ $tid ] ) ? $st['test'][ $tid ] : array();
+        $cur = isset( $t['status'] ) ? $t['status'] : 'open';
+        echo '<tr><td><strong>' . esc_html( $tid ) . '</strong><br>' . esc_html( $name ) . '</td><td>' . $sel( 'tstatus[' . $tid . ']', $cur ) . '</td>'
+           . '<td><input type="text" class="large-text" name="actual[' . esc_attr( $tid ) . ']" value="' . esc_attr( isset( $t['actual'] ) ? $t['actual'] : '' ) . '"></td>'
+           . '<td><input type="text" class="large-text" name="evidence[' . esc_attr( $tid ) . ']" value="' . esc_attr( isset( $t['evidence'] ) ? $t['evidence'] : '' ) . '" placeholder="https://…/screenshot.png"></td></tr>';
+    }
+    echo '</tbody></table><p><button class="button button-primary button-large" name="swapspot_save" value="1">Speichern und Abgabe-Seite aktualisieren</button></p></form></div>';
+}
