@@ -1,0 +1,71 @@
+{
+  "T-01": {
+    "status": "ok",
+    "note": "Formular mit Titel, Kategorie, Preis, Beschreibung und Foto absenden: Bestätigung sichtbar.",
+    "shot": "T-01_bestaetigung_chromium_1280px.png"
+  },
+  "T-02": {
+    "status": "ok",
+    "note": "Kategorie Technik + „Monitor“: 1 Treffer; Unsinnssuche zeigt Leerzustand: True.",
+    "shot": "T-02_treffer_chromium_1280px.png"
+  },
+  "T-03": {
+    "status": "part",
+    "note": "Detaildialog öffnet, Kontakt-Link (mailto) vorhanden. Echte Zustellung nicht prüfbar, kein Formular-Backend.",
+    "shot": "T-03_detail-dialog_chromium_1280px.png"
+  },
+  "T-04": {
+    "status": "no",
+    "note": "Statische Version hat kein Admin-Backend (keine Freigabe/Entfernen). Umsetzung in der WordPress-Variante über AWP Classifieds.",
+    "shot": ""
+  },
+  "T-05": {
+    "status": "ok",
+    "note": "Leeres Formular: 5 Fehlermeldungen, Fokus springt aufs erste Feld, kein Absenden.",
+    "shot": "T-05_fehlermeldungen_chromium_1280px.png"
+  },
+  "RECOVERY": {
+    "status": "ok",
+    "note": "Doppelklick auf Absenden: genau eine Bestätigung, Formular ausgeblendet.",
+    "shot": ""
+  },
+  "GRENZ": {
+    "status": "ok",
+    "note": "Datei .txt als Foto: Nur JPG oder PNG erlaubt.",
+    "shot": ""
+  },
+  "GEN-01": {
+    "status": "ok",
+    "note": "Alle 7 Seiten bei 375 px ohne horizontales Scrollen.",
+    "shot": "GEN-01_startseite_chromium_375px.png"
+  },
+  "GEN-03": {
+    "status": "ok",
+    "note": "14× Tab auf der Startseite: Fokus wandert durch Skip-Link, Logo, Navigation, Inhalt; sichtbarer Fokusrahmen überall.",
+    "shot": "GEN-03_fokus_chromium_1280px.png"
+  },
+  "GEN-04": {
+    "status": "ok",
+    "note": "Je Seite genau eine h1, alle Bilder mit alt, alle Formularfelder mit Label.",
+    "shot": ""
+  },
+  "GEN-06": {
+    "status": "ok",
+    "note": "Impressum und Datenschutz in Footer und Menü verlinkt, keine Platzhalter in eckigen Klammern.",
+    "shot": ""
+  },
+  "GEN-10": {
+    "status": "ok",
+    "note": "Keine Broken Links, keine Konsolenfehler, Leerzustand der Suche vorhanden.",
+    "shot": ""
+  },
+  "GEN-07": {
+    "status": "ok",
+    "note": "Alle 7 Seiten geladen: 0 Cookies, 0 Anfragen an Fremdserver.",
+    "shot": ""
+  },
+  "_meta": {
+    "browser": "Chromium 157.0.8103.78",
+    "datum": "03.12.2026 09:38"
+  }
+}

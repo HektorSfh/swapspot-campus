@@ -26,3 +26,11 @@ in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen, ak
 - `testdaten/testanzeigen.md` und `testdaten/bilder/` – 6 Testanzeigen
 - `testdaten/testprotokoll-anleitung.md` – Tests Schritt für Schritt
 - WordPress: **SwapSpot Setup → Test-Status** trägt Status, Ergebnisse und Screenshot-Links in die Abgabe-Seite ein
+
+## Automatische Tests (statische Version)
+```
+pip install playwright && playwright install chromium
+python3 tools/run_tests.py       # führt die Tests aus, speichert Screenshots in testdaten/evidenz
+python3 tools/update_abgabe.py   # trägt Ergebnisse und Status-Badges in site/abgabe.html ein
+```
+Die Tests laufen nur gegen die statische Version. Die WordPress-Variante muss separat getestet werden (siehe `testdaten/testprotokoll-anleitung.md`).
