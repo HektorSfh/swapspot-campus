@@ -297,7 +297,14 @@ function swapspot_apply_status() {
             '~(<td>' . preg_quote( $tid, '~' ) . '</td>(?:<td>[^<]*</td>){3})<td>[^<]*</td><td><span class="badge [a-z]+">[^<]*</span></td><td>(?:[^<]|<a [^>]*>[^<]*</a>)*</td>~u',
             function ( $m ) use ( $s, $labels, $actual, $ev ) {
                 $evh = '';
-                if ( '' !== $ev ) $evh = preg_match( '~^https?://~i', $ev ) ? '<a href="' . esc_url( $ev ) . '">Screenshot</a>' : esc_html( $ev );
+                if ( '' !== $ev ) {
+                    $parts = array(); $i = 0;
+                    foreach ( preg_split( '~[\s,]+~', trim( $ev ), -1, PREG_SPLIT_NO_EMPTY ) as $u ) {
+                        $i++;
+                        $parts[] = preg_match( '~^https?://~i', $u ) ? '<a href="' . esc_url( $u ) . '">Screenshot ' . $i . '</a>' : esc_html( $u );
+                    }
+                    $evh = implode( ' · ', $parts );
+                }
                 return $m[1] . '<td>' . esc_html( $actual ) . '</td><td><span class="badge ' . $s . '">' . $labels[ $s ] . '</span></td><td>' . $evh . '</td>';
             },
             $c
@@ -349,13 +356,13 @@ function swapspot_status_page() {
     }
     echo '</tbody></table>';
 
-    echo '<h2>Testprotokoll</h2><table class="widefat striped"><thead><tr><th>Test</th><th>Status</th><th>Tatsächlich (Ergebnis)</th><th>Evidenz (URL zum Screenshot)</th></tr></thead><tbody>';
+    echo '<h2>Testprotokoll</h2><table class="widefat striped"><thead><tr><th>Test</th><th>Status</th><th>Tatsächlich (Ergebnis)</th><th>Evidenz (Screenshot-URL, mehrere mit Komma trennen)</th></tr></thead><tbody>';
     foreach ( swapspot_test_list() as $tid => $name ) {
         $t = isset( $st['test'][ $tid ] ) ? $st['test'][ $tid ] : array();
         $cur = isset( $t['status'] ) ? $t['status'] : 'open';
         echo '<tr><td><strong>' . esc_html( $tid ) . '</strong><br>' . esc_html( $name ) . '</td><td>' . $sel( 'tstatus[' . $tid . ']', $cur ) . '</td>'
            . '<td><input type="text" class="large-text" name="actual[' . esc_attr( $tid ) . ']" value="' . esc_attr( isset( $t['actual'] ) ? $t['actual'] : '' ) . '"></td>'
-           . '<td><input type="text" class="large-text" name="evidence[' . esc_attr( $tid ) . ']" value="' . esc_attr( isset( $t['evidence'] ) ? $t['evidence'] : '' ) . '" placeholder="https://…/screenshot.png"></td></tr>';
+           . '<td><input type="text" class="large-text" name="evidence[' . esc_attr( $tid ) . ']" value="' . esc_attr( isset( $t['evidence'] ) ? $t['evidence'] : '' ) . '" placeholder="https://…/shot1.png, https://…/shot2.png"></td></tr>';
     }
     echo '</tbody></table><p><button class="button button-primary button-large" name="swapspot_save" value="1">Speichern und Abgabe-Seite aktualisieren</button></p></form></div>';
 }

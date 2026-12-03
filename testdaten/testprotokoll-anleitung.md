@@ -22,4 +22,4 @@ Benenne Screenshots nach dem Schema `T-xx_thema_browser_viewport.png`, z. B. `T-
 375 px / Tablet / Desktop · zwei Browser · Impressum/Datenschutz verlinkt · keine Broken Links · HTTPS · Consent/Cookies
 
 ## Ergebnisse eintragen
-In WordPress: **SwapSpot Setup → Test-Status**. Dort Status, „Tatsächlich“ und die Screenshot-URL (aus *Medien → Datei hochladen → URL kopieren*) eintragen und speichern. Die Abgabe-Seite wird automatisch aktualisiert.
+In WordPress: **SwapSpot Setup → Test-Status**. Dort Status, „Tatsächlich“ und die Screenshot-URL (aus *Medien → Datei hochladen → URL kopieren*; mehrere URLs mit Komma trennen) eintragen und speichern. Die Abgabe-Seite wird automatisch aktualisiert.
