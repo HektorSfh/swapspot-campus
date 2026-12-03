@@ -80,3 +80,14 @@ main{padding:0 1rem 2rem}
 .ss dialog::backdrop{background:rgba(22,32,44,.55)}
 .ss .price{display:inline-block;background:var(--ac);border:2px solid var(--ink);border-radius:999px;padding:.1rem .7rem;font-weight:800}
 .ss .empty{text-align:center;padding:2rem;border:3px dashed var(--ink);border-radius:16px}
+
+/* h1 wie bisheriges h2 (Semantik: eine h1 je Seite) */
+.ss h1{margin:2.4rem 0 .7rem;font-size:1.9rem;line-height:1.25}
+.ss h1::after{content:"";display:block;width:56px;height:5px;border-radius:4px;background:var(--ac);margin-top:.35rem}
+.ss .hero h1{margin:.2rem 0 .6rem;font-size:2.1rem;color:#fff}
+@media(max-width:600px){.ss .hero h1{font-size:1.7rem}}
+/* Mobil: Formularfelder dürfen nie breiter als der Bildschirm sein */
+.ss form>*,.ss label{min-width:0}
+.ss input,.ss select,.ss textarea{width:100%;max-width:100%}
+
+.ss .btn.dark{background:var(--c);color:#fff;border-color:var(--ink)}
